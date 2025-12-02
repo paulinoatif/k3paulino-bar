@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Species Richness by Site</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>body { font-family: 'Inter', sans-serif; background:#f3f4f6; }</style>
+</head>
+<body class="p-8">
+  <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-8">
+    <h1 class="text-2xl font-bold mb-6">Species Richness by Site (2018 vs. 2023)</h1>
+    <div class="h-96"><canvas id="myChart"></canvas></div>
+    <p class="mt-6 text-sm text-gray-700 leading-relaxed border-t pt-4">
+      <strong>Figure 1.</strong> Species richness increased across all three monitoring sites when comparing the 2018 and 2023 data points. The overall minimum richness (2 species) was observed at 10th Street in 2018. The overall maximum richness (11 species) was recorded at Log Skid in 2023.
+    </p>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('myChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Log Skid', 'Langus', '10th Street'],
+        datasets: [
+          [
+          { label: '2018', data: [4,5,2], backgroundColor: '#9ca3af' },
+          { label: '2023', data: [9,7,12], backgroundColor: '#3b82f6' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } },
+        scales: { y: { beginAtZero: true, title: { display: true, text: 'Species Count' }}}
+      }
+    });
+  </script>
+</body>
+</html>
